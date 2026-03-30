@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deep Dive — Regulatory Intelligence Agent</title>
+  <meta name="description" content="Explore the architecture, incident lifecycle, compliance dashboard, and complete feature set of the Regulatory Intelligence Agent.">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+
+  <!-- ====== NAVIGATION ====== -->
+  <nav class="nav" id="nav">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        RegIntel Agent
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Overview</a></li>
+        <li><a href="deep-dive.html" class="active">Deep Dive</a></li>
+        <li><a href="index.html#solution" class="btn btn-outline" style="padding:10px 24px;">Back to Overview</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ====== PAGE HEADER ====== -->
+  <header class="page-header">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Architecture & Flow
+        </span>
+        <h1 class="section-title">Inside the <span class="gradient-text">Intelligence Engine</span></h1>
+        <p class="section-subtitle" style="margin: 0 auto;">Trace the complete lifecycle of a regulatory change — from detection to automated task creation — and explore the full feature set powering enterprise compliance.</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====== INTERACTIVE INCIDENT LIFECYCLE ====== -->
+  <section class="section timeline-section" id="lifecycle">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Incident Lifecycle
+        </span>
+        <h2 class="section-title">From Regulation to <span class="gradient-text">Action Plan</span></h2>
+        <p class="section-subtitle">Click each step to explore the features and AI capabilities executing at every stage of the compliance pipeline.</p>
+      </div>
+
+      <div class="timeline-wrapper reveal">
+        <!-- Steps -->
+        <div class="timeline-steps" id="timelineSteps">
+          <div class="timeline-step active" data-step="0">
+            <div class="step-number">01</div>
+            <div class="step-text">
+              <h4>Law Updated on Gov Portal</h4>
+              <span>Source ingestion</span>
+            </div>
+          </div>
+          <div class="timeline-step" data-step="1">
+            <div class="step-number">02</div>
+            <div class="step-text">
+              <h4>AI Detects & Filters</h4>
+              <span>Relevance analysis</span>
+            </div>
+          </div>
+          <div class="timeline-step" data-step="2">
+            <div class="step-number">03</div>
+            <div class="step-text">
+              <h4>Impact Mapped to Controls</h4>
+              <span>Risk assessment</span>
+            </div>
+          </div>
+          <div class="timeline-step" data-step="3">
+            <div class="step-number">04</div>
+            <div class="step-text">
+              <h4>Action Plan Generated</h4>
+              <span>Task automation</span>
+            </div>
+          </div>
+          <div class="timeline-step" data-step="4">
+            <div class="step-number">05</div>
+            <div class="step-text">
+              <h4>Ticket Created in Jira</h4>
+              <span>Workflow integration</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detail Panel -->
+        <div class="timeline-panel" id="timelinePanel">
+          <!-- Content injected by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== COMPLIANCE DASHBOARD MOCKUP ====== -->
+  <section class="section" id="dashboard">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+          Live Dashboard
+        </span>
+        <h2 class="section-title">Compliance <span class="gradient-text">Heatmap Dashboard</span></h2>
+        <p class="section-subtitle">A real-time overview of regulatory risk across jurisdictions, enforcement actions, and pending compliance tasks.</p>
+      </div>
+
+      <div class="dashboard-mockup reveal">
+        <div class="dash-titlebar">
+          <div class="dot-r"></div>
+          <div class="dot-y"></div>
+          <div class="dot-g"></div>
+          <span>regintel-dashboard.compliance.internal</span>
+        </div>
+        <div class="dash-body">
+          <!-- Stats Row -->
+          <div class="dash-stats">
+            <div class="dash-stat">
+              <div class="stat-label">High-Risk Jurisdictions</div>
+              <div class="stat-value danger">7</div>
+              <div class="stat-trend up">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                +12% from last month
+              </div>
+            </div>
+            <div class="dash-stat">
+              <div class="stat-label">Pending Action Plans</div>
+              <div class="stat-value warning">23</div>
+              <div class="stat-trend down">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+                -8% from last month
+              </div>
+            </div>
+            <div class="dash-stat">
+              <div class="stat-label">Regulations Processed</div>
+              <div class="stat-value accent">1,247</div>
+              <div class="stat-trend" style="color: var(--text-muted);">This quarter</div>
+            </div>
+            <div class="dash-stat">
+              <div class="stat-label">Avg. Response Time</div>
+              <div class="stat-value success">1.4d</div>
+              <div class="stat-trend down">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+                -67% improvement
+              </div>
+            </div>
+          </div>
+
+          <!-- Heatmap -->
+          <div style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 12px;">Jurisdictional Risk Heatmap</div>
+          <div class="heatmap">
+            <div class="heatmap-cell heat-high">
+              <div class="region">EU</div>
+              <div class="risk-count">34</div>
+            </div>
+            <div class="heatmap-cell heat-high">
+              <div class="region">USA</div>
+              <div class="risk-count">28</div>
+            </div>
+            <div class="heatmap-cell heat-med">
+              <div class="region">UK</div>
+              <div class="risk-count">19</div>
+            </div>
+            <div class="heatmap-cell heat-med">
+              <div class="region">APAC</div>
+              <div class="risk-count">15</div>
+            </div>
+            <div class="heatmap-cell heat-low">
+              <div class="region">LATAM</div>
+              <div class="risk-count">8</div>
+            </div>
+            <div class="heatmap-cell heat-low">
+              <div class="region">MEA</div>
+              <div class="risk-count">5</div>
+            </div>
+          </div>
+          <div class="heatmap-legend">
+            <span><div class="legend-dot" style="background: var(--danger);"></div>High Risk (20+)</span>
+            <span><div class="legend-dot" style="background: var(--warning);"></div>Medium Risk (10-19)</span>
+            <span><div class="legend-dot" style="background: var(--success);"></div>Low Risk (&lt;10)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FEATURE GRID ====== -->
+  <section class="section" id="features" style="background: var(--bg-secondary);">
+    <div class="container">
+      <div class="reveal">
+        <span class="section-label">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          Complete Feature Set
+        </span>
+        <h2 class="section-title">Everything You Need for <span class="gradient-text">Total Compliance</span></h2>
+        <p class="section-subtitle">Beyond the lifecycle pipeline, these capabilities ensure comprehensive regulatory coverage and organizational alignment.</p>
+      </div>
+
+      <div class="feature-grid">
+        <div class="glass-card feature-item reveal">
+          <div class="feat-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <div>
+            <h4>Cross-Jurisdiction Conflict Detection</h4>
+            <p>Automatically identifies contradictions and overlaps between regulatory requirements across different jurisdictions.</p>
+          </div>
+        </div>
+
+        <div class="glass-card feature-item reveal">
+          <div class="feat-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div>
+            <h4>Conversational Compliance Assistant</h4>
+            <p>Natural language interface powered by Bedrock to query regulatory obligations, ask clarifying questions, and get instant answers.</p>
+          </div>
+        </div>
+
+        <div class="glass-card feature-item reveal">
+          <div class="feat-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          </div>
+          <div>
+            <h4>Compliance Control Mapping</h4>
+            <p>Maps regulatory changes directly to your existing compliance control framework, identifying exactly which controls are affected.</p>
+          </div>
+        </div>
+
+        <div class="glass-card feature-item reveal">
+          <div class="feat-icon" style="background: rgba(245, 158, 11, 0.12); color: var(--warning);">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <div>
+            <h4>Priority & Risk Scoring</h4>
+            <p>AI-driven scoring engine assigns urgency levels based on fine potential, enforcement likelihood, and organizational exposure.</p>
+          </div>
+        </div>
+
+        <div class="glass-card feature-item reveal">
+          <div class="feat-icon" style="background: rgba(239, 68, 68, 0.12); color: var(--danger);">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div>
+            <h4>Real-Time Enforcement Tracking</h4>
+            <p>Monitors enforcement actions, consent orders, and penalty decisions globally to proactively adjust your compliance posture.</p>
+          </div>
+        </div>
+
+        <div class="glass-card feature-item reveal">
+          <div class="feat-icon" style="background: rgba(16, 185, 129, 0.12); color: var(--success);">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+          </div>
+          <div>
+            <h4>Compliance Heatmap Dashboard</h4>
+            <p>Visual heat map displaying regulatory risk density across jurisdictions, business units, and compliance domains in real time.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== CTA BANNER ====== -->
+  <section class="cta-banner">
+    <div class="container reveal">
+      <h2>From Regulatory Chaos to<br><span class="gradient-text">Automated Compliance</span></h2>
+      <p>The Regulatory Intelligence Agent transforms how enterprises respond to the ever-changing regulatory landscape. Weeks become days. Manual becomes autonomous.</p>
+      <a href="index.html" class="btn btn-primary">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Back to Overview
+      </a>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-logo">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        RegIntel Agent
+      </div>
+      <p>Built for AWS Hackathon 2026. Regulatory Intelligence, Reimagined.</p>
+    </div>
+  </footer>
+
+  <!-- ====== JAVASCRIPT ====== -->
+  <script>
+    // ---- Nav Scroll Effect ----
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // ---- Scroll Reveal ----
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    // ---- Timeline Data ----
+    const timelineData = [
+      {
+        title: 'Regulatory Source Ingestion',
+        desc: 'Government portals, legislative databases, and regulatory agency feeds publish a new rule or amendment. The agent\'s scheduled crawlers — powered by AWS Lambda and Amazon EventBridge — instantly detect the publication.',
+        features: [
+          {
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>',
+            title: 'Multi-Source Regulatory Monitoring',
+            desc: 'Simultaneous crawling of 50+ global regulatory feeds, government gazettes, and legislative databases.'
+          },
+          {
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+            title: 'Scheduled Monitoring (EventBridge)',
+            desc: 'Cron-driven triggers via Amazon EventBridge ensure no update is missed, with configurable frequency per source.'
+          }
+        ]
+      },
+      {
+        title: 'AI Detection & Relevance Filtering',
+        desc: 'The raw regulatory text is processed through Amazon Bedrock\'s language models. The Change Detection Engine identifies what changed, while Relevance Filtering determines if the change applies to the organization\'s industry, geography, and compliance scope.',
+        features: [
+          {
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',
+            title: 'Change Detection Engine',
+            desc: 'Semantic diff analysis identifies substantive changes vs. formatting edits using Bedrock\'s NLP capabilities.'
+          },
+          {
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>',
+            title: 'Relevance Filtering (Org-Specific)',
+            desc: 'AI classifies each change by industry, jurisdiction, and product line — surfacing only what matters to your organization.'
+          }
+        ]
+      },
+      {
+        title: 'Impact Analysis & Control Mapping',
+        desc: 'The relevant regulatory change is analyzed against the organization\'s existing compliance controls using Amazon Bedrock Knowledge Bases. The Impact Analysis Engine scores severity, and affected controls are mapped automatically.',
+        features: [
+          {
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>',
+            title: 'Impact Analysis Engine',
+            desc: 'Bedrock-powered assessment evaluating regulatory severity, organizational exposure, and compliance gap analysis.'
+          },
+          {
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+            title: 'Compliance Control Mapping',
+            desc: 'Automatically maps regulatory changes to your internal compliance framework, pinpointing exactly which controls need updating.'
+          }
+        ]
+      },
+      {
+        title: 'Automated Action Plan Generation',
+        desc: 'Based on the impact analysis, the agent generates a structured compliance action plan with prioritized tasks, deadlines, and ownership assignments. Priority and Risk Scoring ensures the most critical items surface first.',
+        features: [
+          {
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',
+            title: 'Automated Action Plan Generation',
+            desc: 'AI drafts step-by-step remediation plans including task descriptions, assigned teams, and suggested deadlines.'
+          },
+          {
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+            title: 'Priority & Risk Scoring',
+            desc: 'Each action item is scored for urgency based on fine potential, enforcement likelihood, and deadline proximity.'
+          }
+        ]
+      },
+      {
+        title: 'Workflow Integration & Ticket Creation',
+        desc: 'The finalized action plan is automatically pushed into the organization\'s workflow tools. Jira tickets or ServiceNow incidents are created with full context, assignees, and priority levels — closing the loop from detection to action.',
+        features: [
+          {
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
+            title: 'Workflow Integration (Jira, ServiceNow)',
+            desc: 'Native integrations create tasks with full regulatory context, impact scores, and recommended deadlines.'
+          },
+          {
+            icon: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
+            title: 'Full-Text Search (OpenSearch)',
+            desc: 'Amazon OpenSearch indexes all regulatory data for instant retrieval, historical analysis, and audit trail queries.'
+          }
+        ]
+      }
+    ];
+
+    // ---- Timeline Interaction ----
+    const stepsContainer = document.getElementById('timelineSteps');
+    const panel = document.getElementById('timelinePanel');
+
+    function renderPanel(index) {
+      const data = timelineData[index];
+      let featuresHTML = '';
+      data.features.forEach(f => {
+        featuresHTML += `
+          <div class="panel-feature">
+            ${f.icon}
+            <div>
+              <h4>${f.title}</h4>
+              <p>${f.desc}</p>
+            </div>
+          </div>`;
+      });
+
+      panel.innerHTML = `
+        <h3>${data.title}</h3>
+        <p class="panel-desc">${data.desc}</p>
+        <div class="panel-features">${featuresHTML}</div>`;
+
+      // Re-trigger animation
+      panel.style.animation = 'none';
+      panel.offsetHeight; // reflow
+      panel.style.animation = '';
+    }
+
+    // Initial render
+    renderPanel(0);
+
+    // Step click handlers
+    stepsContainer.addEventListener('click', (e) => {
+      const step = e.target.closest('.timeline-step');
+      if (!step) return;
+      const idx = parseInt(step.dataset.step);
+
+      document.querySelectorAll('.timeline-step').forEach(s => s.classList.remove('active'));
+      step.classList.add('active');
+      renderPanel(idx);
+    });
+
+    // Auto-cycle timeline
+    let currentStep = 0;
+    let autoCycle = setInterval(() => {
+      currentStep = (currentStep + 1) % timelineData.length;
+      const steps = document.querySelectorAll('.timeline-step');
+      steps.forEach(s => s.classList.remove('active'));
+      steps[currentStep].classList.add('active');
+      renderPanel(currentStep);
+    }, 6000);
+
+    // Stop auto-cycle on manual interaction
+    stepsContainer.addEventListener('click', () => {
+      clearInterval(autoCycle);
+    });
+  </script>
+</body>
+</html>

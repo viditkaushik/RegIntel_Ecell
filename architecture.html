@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Architecture — Regulatory Intelligence Agent</title>
+  <meta name="description" content="The complete technical architecture, 7-step compliance pipeline, AWS stack, and live demo scenario for the Regulatory Intelligence Agent.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ====== NAV ====== -->
+  <nav class="nav" id="nav">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <span class="mark"></span> RegIntel
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Overview</a>
+        <a href="architecture.html" class="active">Architecture</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ====== PAGE HERO ====== -->
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow sr">Technical Deep Dive</p>
+      <h1 class="heading-xl sr sr-delay-1">
+        The Engine<br><span class="text-accent">Behind the Intelligence.</span>
+      </h1>
+      <p class="text-body sr sr-delay-2">
+        A 7-step autonomous pipeline built on AWS that converts raw regulatory text into prioritized, actionable compliance workflows — without human intervention.
+      </p>
+    </div>
+  </section>
+
+  <!-- ====== 7-STEP PIPELINE ====== -->
+  <section class="section pipeline-section" id="pipeline">
+    <div class="container">
+      <p class="eyebrow sr">End-to-End Pipeline</p>
+      <h2 class="heading-lg sr sr-delay-1">
+        Seven Steps.<br><span class="text-accent">Zero Manual Work.</span>
+      </h2>
+      <p class="text-body sr sr-delay-2">
+        Each step in the pipeline is fully automated, with AI-driven decision-making replacing weeks of human analysis.
+      </p>
+
+      <div class="pipeline-grid sr sr-delay-3">
+        <!-- Step 1 -->
+        <div class="pipe-item">
+          <span class="pipe-num">01</span>
+          <h3>Data Ingestion</h3>
+          <p>Continuous scraping of regulatory sources including government portals, legal feeds, and legislative databases across jurisdictions.</p>
+          <ul class="pipe-bullets">
+            <li>Scheduled triggers via Amazon EventBridge</li>
+            <li>Serverless extraction via AWS Lambda</li>
+            <li>Raw data stored in Amazon S3</li>
+          </ul>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="pipe-item">
+          <span class="pipe-num">02</span>
+          <h3>Change Detection</h3>
+          <p>AI detects new laws, amendments, and enforcement actions by comparing incoming data against historical regulatory baselines.</p>
+          <ul class="pipe-bullets">
+            <li>Semantic diff analysis via Bedrock</li>
+            <li>Distinguishes substantive changes from formatting</li>
+            <li>Historical comparison via OpenSearch</li>
+          </ul>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="pipe-item">
+          <span class="pipe-num">03</span>
+          <h3>Relevance Filtering</h3>
+          <p>Not every change applies to your organization. The AI filters updates based on industry, geography, and organizational profile.</p>
+          <ul class="pipe-bullets">
+            <li>Industry-specific classification</li>
+            <li>Geographic jurisdictional matching</li>
+            <li>Organization profile alignment</li>
+          </ul>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="pipe-item">
+          <span class="pipe-num">04</span>
+          <h3>AI Impact Analysis</h3>
+          <p>Bedrock-powered deep analysis determines exactly what changed, which business units are affected, and what risk the change introduces.</p>
+          <ul class="pipe-bullets">
+            <li>Risk severity scoring</li>
+            <li>Affected stakeholder identification</li>
+            <li>Compliance gap detection</li>
+          </ul>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="pipe-item">
+          <span class="pipe-num">05</span>
+          <h3>Control Mapping</h3>
+          <p>Regulatory changes are automatically mapped against your internal compliance framework, identifying exactly which controls need updating.</p>
+          <ul class="pipe-bullets">
+            <li>Framework alignment (SOC 2, ISO 27001, GDPR)</li>
+            <li>Gap identification per control</li>
+            <li>Bedrock Knowledge Bases for context</li>
+          </ul>
+        </div>
+
+        <!-- Step 6 -->
+        <div class="pipe-item">
+          <span class="pipe-num">06</span>
+          <h3>Action Plan Generation</h3>
+          <p>The AI generates structured, prioritized action plans with specific tasks, deadlines, and responsible teams ready for execution.</p>
+          <ul class="pipe-bullets">
+            <li>Automated task creation with ownership</li>
+            <li>Deadline calculation based on enforcement date</li>
+            <li>Priority scoring by risk and exposure</li>
+          </ul>
+        </div>
+
+        <!-- Step 7 (spans full width) -->
+        <div class="pipe-item" style="grid-column:1/-1;border-right:none">
+          <span class="pipe-num">07</span>
+          <h3>Delivery Layer</h3>
+          <p>Compliance intelligence reaches the right people through the right channels — dashboards, ticketing systems, and real-time alerts. Every stakeholder gets exactly what they need.</p>
+          <ul class="pipe-bullets">
+            <li>Compliance Heatmap Dashboard for leadership</li>
+            <li>Jira and ServiceNow integration for task execution</li>
+            <li>Slack and email alerts for real-time notification</li>
+            <li>Automated reports for audit readiness</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== AWS ENGINE ARCHITECTURE ====== -->
+  <section class="section aws-section" id="aws">
+    <div class="container">
+      <p class="eyebrow sr">AWS Stack</p>
+      <h2 class="heading-lg sr sr-delay-1">
+        Built on AWS.<br><span class="text-accent">Engineered for Scale.</span>
+      </h2>
+      <p class="text-body sr sr-delay-2">
+        Every component is purpose-selected for reliability, scalability, and intelligent automation.
+      </p>
+
+      <!-- Main 3-node architecture -->
+      <div class="aws-arch sr sr-delay-3">
+        <div class="aws-node">
+          <div class="node-label">Monitoring Layer</div>
+          <h3>Lambda + EventBridge</h3>
+          <p>Scheduled serverless functions continuously scrape, extract, and process regulatory data from 50+ global sources.</p>
+          <span class="node-tag tag-compute">Compute</span>
+        </div>
+
+        <div class="aws-arrow"><div class="arrow-line"></div></div>
+
+        <div class="aws-node">
+          <div class="node-label">Intelligence Layer</div>
+          <h3>Amazon Bedrock</h3>
+          <p>Foundation models perform classification, summarization, impact analysis, and action plan generation. Knowledge Bases provide organizational context.</p>
+          <span class="node-tag tag-analysis">AI / Analysis</span>
+        </div>
+
+        <div class="aws-arrow"><div class="arrow-line"></div></div>
+
+        <div class="aws-node">
+          <div class="node-label">Storage &amp; Search Layer</div>
+          <h3>OpenSearch + S3</h3>
+          <p>Full-text regulatory search and fast filtering via OpenSearch. Raw data durably stored in S3 for audit trails and historical comparison.</p>
+          <span class="node-tag tag-storage">Storage</span>
+        </div>
+      </div>
+
+      <!-- Extra services -->
+      <div class="aws-extra sr">
+        <div class="aws-extra-item">
+          <h4>Amazon S3</h4>
+          <span>Raw regulatory data storage</span>
+        </div>
+        <div class="aws-extra-item">
+          <h4>AWS Cognito</h4>
+          <span>Authentication &amp; role-based access</span>
+        </div>
+        <div class="aws-extra-item">
+          <h4>Amazon CloudWatch</h4>
+          <span>Monitoring, logging &amp; alerts</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FEATURE GRID (Hover Reveal) ====== -->
+  <section class="section features-section" id="features">
+    <div class="container">
+      <p class="eyebrow sr">Feature Set</p>
+      <h2 class="heading-lg sr sr-delay-1">
+        Capabilities That<br><span class="text-accent">Close Every Gap.</span>
+      </h2>
+
+      <div class="feat-grid sr sr-delay-2">
+        <div class="feat-cell">
+          <span class="feat-num">01</span>
+          <h3>Change Detection Engine</h3>
+          <div class="feat-desc">Semantic diff analysis identifies substantive regulatory changes vs. formatting edits across any jurisdiction in real time.</div>
+        </div>
+        <div class="feat-cell">
+          <span class="feat-num">02</span>
+          <h3>Impact Analysis Engine</h3>
+          <div class="feat-desc">AI-powered assessment evaluating regulatory severity, organizational exposure, and compliance gap analysis using Bedrock.</div>
+        </div>
+        <div class="feat-cell">
+          <span class="feat-num">03</span>
+          <h3>Automated Action Plans</h3>
+          <div class="feat-desc">Generates step-by-step remediation plans with task descriptions, assigned teams, deadlines, and priority scores.</div>
+        </div>
+        <div class="feat-cell">
+          <span class="feat-num">04</span>
+          <h3>Workflow Integration</h3>
+          <div class="feat-desc">Native Jira and ServiceNow integration creates tickets with full regulatory context, impact scores, and ownership.</div>
+        </div>
+        <div class="feat-cell">
+          <span class="feat-num">05</span>
+          <h3>Cross-Jurisdiction Conflict Detection</h3>
+          <div class="feat-desc">Automatically identifies contradictions and overlaps between regulatory requirements across different jurisdictions.</div>
+        </div>
+        <div class="feat-cell">
+          <span class="feat-num">06</span>
+          <h3>Compliance Heatmap Dashboard</h3>
+          <div class="feat-desc">Visual heat map displaying regulatory risk density across jurisdictions, business units, and compliance domains.</div>
+        </div>
+        <div class="feat-cell">
+          <span class="feat-num">07</span>
+          <h3>Priority &amp; Risk Scoring</h3>
+          <div class="feat-desc">AI-driven scoring assigns urgency based on fine potential, enforcement likelihood, and deadline proximity.</div>
+        </div>
+        <div class="feat-cell">
+          <span class="feat-num">08</span>
+          <h3>Conversational Assistant</h3>
+          <div class="feat-desc">Natural language interface to query regulatory obligations, ask clarifying questions, and get instant compliance answers.</div>
+        </div>
+        <div class="feat-cell">
+          <span class="feat-num">09</span>
+          <h3>Real-Time Enforcement Tracking</h3>
+          <div class="feat-desc">Monitors enforcement actions, consent orders, and penalty decisions globally to proactively adjust compliance posture.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== TERMINAL / DASHBOARD MOCKUP ====== -->
+  <section class="section terminal-section" id="terminal">
+    <div class="container">
+      <p class="eyebrow sr">Live Intelligence View</p>
+      <h2 class="heading-lg sr sr-delay-1">
+        Jurisdictional Risk<br><span class="text-accent">at a Glance.</span>
+      </h2>
+
+      <div class="terminal-box sr sr-delay-2">
+        <div class="term-bar">
+          <div class="term-dot r"></div>
+          <div class="term-dot y"></div>
+          <div class="term-dot g"></div>
+          <span>regintel:// compliance-monitor v2.4.1</span>
+        </div>
+        <div class="term-body">
+          <!-- Left: Heatmap -->
+          <div class="term-col">
+            <h4>Jurisdictional Risk Heatmap</h4>
+            <div class="heat-row" data-width="92">
+              <span class="heat-label">EU</span>
+              <div class="heat-bar"><div class="heat-fill high" style="width:0%"></div></div>
+              <span class="heat-val high">34</span>
+            </div>
+            <div class="heat-row" data-width="78">
+              <span class="heat-label">USA</span>
+              <div class="heat-bar"><div class="heat-fill high" style="width:0%"></div></div>
+              <span class="heat-val high">28</span>
+            </div>
+            <div class="heat-row" data-width="55">
+              <span class="heat-label">UK</span>
+              <div class="heat-bar"><div class="heat-fill med" style="width:0%"></div></div>
+              <span class="heat-val med">19</span>
+            </div>
+            <div class="heat-row" data-width="44">
+              <span class="heat-label">APAC</span>
+              <div class="heat-bar"><div class="heat-fill med" style="width:0%"></div></div>
+              <span class="heat-val med">15</span>
+            </div>
+            <div class="heat-row" data-width="24">
+              <span class="heat-label">LATAM</span>
+              <div class="heat-bar"><div class="heat-fill low" style="width:0%"></div></div>
+              <span class="heat-val low">8</span>
+            </div>
+            <div class="heat-row" data-width="14">
+              <span class="heat-label">MEA</span>
+              <div class="heat-bar"><div class="heat-fill low" style="width:0%"></div></div>
+              <span class="heat-val low">5</span>
+            </div>
+          </div>
+
+          <!-- Right: Risk Scoring -->
+          <div class="term-col">
+            <h4>Risk Scoring Output</h4>
+            <div class="risk-item">
+              <span class="ri-label">High-Risk Jurisdictions</span>
+              <span class="ri-val" style="color:var(--danger)">7</span>
+            </div>
+            <div class="risk-item">
+              <span class="ri-label">Pending Action Plans</span>
+              <span class="ri-val" style="color:#f5a623">23</span>
+            </div>
+            <div class="risk-item">
+              <span class="ri-label">Regulations Processed (Q1)</span>
+              <span class="ri-val" style="color:var(--accent)">1,247</span>
+            </div>
+            <div class="risk-item">
+              <span class="ri-label">Avg. Response Time</span>
+              <span class="ri-val" style="color:#28c840">1.4 days</span>
+            </div>
+            <div class="risk-item">
+              <span class="ri-label">Response Time Improvement</span>
+              <span class="ri-val" style="color:#28c840">-87%</span>
+            </div>
+            <div class="risk-item">
+              <span class="ri-label">Conflict Alerts (Active)</span>
+              <span class="ri-val" style="color:var(--danger)">4</span>
+            </div>
+            <div class="risk-item">
+              <span class="ri-label">Compliance Coverage</span>
+              <span class="ri-val" style="color:var(--accent)">96.3%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== EXAMPLE SCENARIO ====== -->
+  <section class="section scenario-section" id="scenario">
+    <div class="container">
+      <p class="eyebrow sr">Demo Scenario</p>
+      <h2 class="heading-lg sr sr-delay-1">
+        A GDPR Update Drops.<br><span class="text-accent">Here Is What Happens.</span>
+      </h2>
+
+      <div class="scenario-box sr sr-delay-2">
+        <div class="scenario-left">
+          <h3>New GDPR Amendment Published</h3>
+          <p>The European Commission publishes an update to data retention rules affecting all organizations processing EU citizen data.</p>
+        </div>
+        <div class="scenario-right">
+          <div class="scenario-step">
+            <div class="s-num">01</div>
+            <div>
+              <h4>Detected Within Minutes</h4>
+              <p>EventBridge triggers Lambda, which scrapes the EU regulatory gazette and detects the new amendment.</p>
+            </div>
+          </div>
+          <div class="scenario-step">
+            <div class="s-num">02</div>
+            <div>
+              <h4>Flagged as Relevant to EU Operations</h4>
+              <p>Bedrock classifies the change as applicable to data processing, privacy, and customer operations.</p>
+            </div>
+          </div>
+          <div class="scenario-step">
+            <div class="s-num">03</div>
+            <div>
+              <h4>Affected Policies Identified</h4>
+              <p>Impact analysis maps the amendment to 3 internal data policies and 2 compliance controls.</p>
+            </div>
+          </div>
+          <div class="scenario-step">
+            <div class="s-num">04</div>
+            <div>
+              <h4>Action Plan Generated</h4>
+              <p>Tasks created: Update privacy policy, modify data retention rules, notify DPO, brief engineering team.</p>
+            </div>
+          </div>
+          <div class="scenario-step">
+            <div class="s-num">05</div>
+            <div>
+              <h4>Jira Tickets Assigned</h4>
+              <p>Four prioritized tickets auto-created in Jira with deadlines, assignees, and full regulatory context attached.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== DIFFERENTIATION ====== -->
+  <section class="section" style="border-bottom:1px solid var(--grey-2)">
+    <div class="container">
+      <p class="eyebrow sr">What Makes This Different</p>
+      <h2 class="heading-lg sr sr-delay-1">
+        Not Just Monitoring.<br><span class="text-accent">A Decision-Making System.</span>
+      </h2>
+
+      <div class="value-grid sr sr-delay-2" style="margin-top:48px;background:var(--grey-2)">
+        <div class="value-card" style="background:var(--black);color:var(--white)">
+          <h4 style="color:var(--accent)">Beyond Monitoring</h4>
+          <p style="color:var(--grey-4)">Converts legal text into actionable, prioritized workflows — not just alerts.</p>
+        </div>
+        <div class="value-card" style="background:var(--black);color:var(--white)">
+          <h4 style="color:var(--accent)">Multi-Jurisdiction Intelligence</h4>
+          <p style="color:var(--grey-4)">Handles cross-border regulatory complexity and conflict detection automatically.</p>
+        </div>
+        <div class="value-card" style="background:var(--black);color:var(--white)">
+          <h4 style="color:var(--accent)">Weeks to Hours</h4>
+          <p style="color:var(--grey-4)">Reduces average regulatory response time from 3-6 weeks to under 2 days.</p>
+        </div>
+        <div class="value-card" style="background:var(--black);color:var(--white)">
+          <h4 style="color:var(--accent)">Fully Autonomous</h4>
+          <p style="color:var(--grey-4)">End-to-end pipeline requires zero manual intervention from detection to task creation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== CTA ====== -->
+  <section class="cta-section">
+    <div class="container">
+      <h2 class="heading-lg sr">
+        From Reactive Compliance<br>
+        <span class="text-accent">To Proactive Intelligence.</span>
+      </h2>
+      <p class="text-body sr sr-delay-1">
+        The Regulatory Intelligence Agent transforms how enterprises respond to the ever-changing regulatory landscape.
+      </p>
+      <a href="index.html" class="btn btn-accent sr sr-delay-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Back to Overview
+      </a>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-logo"><span class="mark"></span> RegIntel Agent</div>
+      <p>AWS Hackathon 2026</p>
+    </div>
+  </footer>
+
+  <!-- ====== JS ====== -->
+  <script>
+    /* -- Nav scroll -- */
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 80);
+    });
+
+    /* -- Scroll Reveal -- */
+    const srEls = document.querySelectorAll('.sr');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    srEls.forEach(el => observer.observe(el));
+
+    /* -- Animate heatmap bars on scroll -- */
+    const heatRows = document.querySelectorAll('.heat-row');
+    if (heatRows.length) {
+      const heatObs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            const w = e.target.dataset.width;
+            const fill = e.target.querySelector('.heat-fill');
+            if (fill) fill.style.width = w + '%';
+            heatObs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.3 });
+      heatRows.forEach(r => heatObs.observe(r));
+    }
+  </script>
+</body>
+</html>
